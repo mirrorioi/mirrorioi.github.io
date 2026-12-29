@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zihan Zhang</title>
+<meta name="description" content="Zihan Zhang — CS student at the University of Waterloo. Building things that run close to the metal and think close to the human.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>⌘</text></svg>">
+<style>
+  :root {
+    --bg: #0a0a0b;
+    --surface: #131316;
+    --border: #232329;
+    --text: #e8e8ea;
+    --muted: #8b8b93;
+    --accent: #7ee0a3;
+    --accent-dim: rgba(126, 224, 163, 0.12);
+    --mono: "SF Mono", "Cascadia Code", Consolas, monospace;
+  }
+  [data-theme="light"] {
+    --bg: #fafafa;
+    --surface: #ffffff;
+    --border: #e6e6e9;
+    --text: #18181b;
+    --muted: #71717a;
+    --accent: #059669;
+    --accent-dim: rgba(5, 150, 105, 0.08);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, "Segoe UI", Inter, Roboto, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 24px; }
+
+  /* nav */
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: color-mix(in srgb, var(--bg) 85%, transparent);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 56px; }
+  .logo { font-family: var(--mono); font-weight: 700; text-decoration: none; color: var(--text); }
+  .logo span { color: var(--accent); }
+  nav .links { display: flex; gap: 24px; align-items: center; }
+  nav .links a { color: var(--muted); text-decoration: none; font-size: 14px; transition: color .2s; }
+  nav .links a:hover { color: var(--text); }
+  #themeToggle {
+    background: none; border: 1px solid var(--border); border-radius: 8px;
+    color: var(--muted); cursor: pointer; padding: 4px 10px; font-size: 14px;
+  }
+  #themeToggle:hover { color: var(--text); border-color: var(--muted); }
+
+  /* hero */
+  header { padding: 110px 0 80px; }
+  .badge {
+    display: inline-block; font-family: var(--mono); font-size: 13px;
+    color: var(--accent); background: var(--accent-dim);
+    border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+    padding: 4px 12px; border-radius: 999px; margin-bottom: 24px;
+  }
+  .badge::before { content: "● "; animation: pulse 2s infinite; }
+  @keyframes pulse { 50% { opacity: .3; } }
+  h1 { font-size: clamp(40px, 7vw, 64px); line-height: 1.1; letter-spacing: -0.03em; margin-bottom: 20px; }
+  h1 .dim { color: var(--muted); }
+  .sub { font-size: 19px; color: var(--muted); max-width: 560px; margin-bottom: 36px; }
+  .cta { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn {
+    font-size: 15px; padding: 10px 22px; border-radius: 10px; text-decoration: none;
+    transition: transform .15s, opacity .2s;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn.primary { background: var(--accent); color: #06210f; font-weight: 600; }
+  .btn.ghost { border: 1px solid var(--border); color: var(--text); }
+
+  /* sections */
+  section { padding: 56px 0; border-top: 1px solid var(--border); }
+  h2 {
+    font-family: var(--mono); font-size: 14px; text-transform: uppercase;
+    letter-spacing: .12em; color: var(--muted); margin-bottom: 28px;
+  }
+  h2::before { content: "// "; color: var(--accent); }
+
+  /* about */
+  .about p { color: var(--muted); font-size: 17px; max-width: 640px; margin-bottom: 14px; }
+  .about strong { color: var(--text); font-weight: 600; }
+
+  /* project cards */
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+    padding: 22px; text-decoration: none; color: var(--text);
+    transition: border-color .2s, transform .2s;
+    display: block;
+  }
+  .card:hover { border-color: var(--accent); transform: translateY(-3px); }
+  .card h3 { font-size: 17px; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+  .card h3 .arrow { color: var(--muted); font-size: 14px; transition: transform .2s; }
+  .card:hover h3 .arrow { transform: translate(3px, -3px); color: var(--accent); }
+  .card p { color: var(--muted); font-size: 14px; margin-bottom: 14px; }
+  .tags { display: flex; gap: 8px; flex-wrap: wrap; }
+  .tag {
+    font-family: var(--mono); font-size: 12px; color: var(--muted);
+    border: 1px solid var(--border); padding: 2px 10px; border-radius: 999px;
+  }
+  .card.featured { grid-column: 1 / -1; background: linear-gradient(135deg, var(--surface), var(--accent-dim)); }
+
+  /* terminal */
+  .terminal {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+    font-family: var(--mono); font-size: 14px; overflow: hidden;
+  }
+  .terminal .bar { display: flex; gap: 8px; padding: 12px 16px; border-bottom: 1px solid var(--border); }
+  .terminal .dot { width: 12px; height: 12px; border-radius: 50%; }
+  .terminal .body { padding: 18px 20px; color: var(--muted); }
+  .terminal .body .cmd { color: var(--text); }
+  .terminal .body .prompt { color: var(--accent); }
+  .terminal .body div { margin-bottom: 4px; }
+
+  /* contact */
+  .contact-links { display: flex; gap: 12px; flex-wrap: wrap; }
+  footer { padding: 40px 0; color: var(--muted); font-size: 13px; font-family: var(--mono); border-top: 1px solid var(--border); }
+
+  /* reveal animation */
+  .reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#">zihan<span>.zhang</span></a>
+    <div class="links">
+      <a href="#projects">projects</a>
+      <a href="#about">about</a>
+      <a href="#contact">contact</a>
+      <button id="themeToggle" aria-label="Toggle theme">◐</button>
+    </div>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<header>
+  <div class="badge">open to interesting problems</div>
+  <h1>Zihan Zhang.<br><span class="dim">I build software that<br>thinks for itself.</span></h1>
+  <p class="sub">CS student at the University of Waterloo. I care about systems that run close to the metal — and agents that think close to the human.</p>
+  <div class="cta">
+    <a class="btn primary" href="https://github.com/mirrorioi" target="_blank" rel="noopener">GitHub →</a>
+    <a class="btn ghost" href="#projects">See my work</a>
+  </div>
+</header>
+
+<section id="about" class="about reveal">
+  <h2>about</h2>
+  <p>It started with a small piece of code: a class exercise where the teacher asked for <strong>double-pointer binary search</strong>, and I couldn't leave it alone until I'd rewritten it with a single pointer. Patchy, ugly, working. That was the moment I knew — <strong>this is what I'll do for the rest of my life.</strong></p>
+  <p>Now I spend my time on <strong>C++ games</strong>, <strong>local LLM agents</strong>, and whatever else is close at hand. I like things that are fast, small, and honest about what they do.</p>
+</section>
+
+<section id="projects">
+  <h2 class="reveal">projects</h2>
+  <div class="grid">
+    <a class="card featured reveal" href="https://github.com/mirrorioi/terminal_chess_game" target="_blank" rel="noopener">
+      <h3>terminal_chess_game <span class="arrow">↗</span></h3>
+      <p>A full chess game running in the terminal, driven by a local Qwen model — task_zero for on-device LLM play. No cloud, no API bill, just tokens.</p>
+      <div class="tags"><span class="tag">Python</span><span class="tag">local LLM</span><span class="tag">Qwen</span></div>
+    </a>
+    <a class="card reveal" href="https://github.com/mirrorioi/Watan" target="_blank" rel="noopener">
+      <h3>Watan <span class="arrow">↗</span></h3>
+      <p>A Catan-like strategy game in C++ — resource loops, trading, and a board that doesn't forgive bad dice rolls.</p>
+      <div class="tags"><span class="tag">C++</span><span class="tag">game dev</span></div>
+    </a>
+    <a class="card reveal" href="https://github.com/mirrorioi/AI-Article-Processor" target="_blank" rel="noopener">
+      <h3>AI-Article-Processor <span class="arrow">↗</span></h3>
+      <p>Pipeline that digests articles with AI — fetch, chunk, summarize, file. Boring on purpose; boring pipelines ship.</p>
+      <div class="tags"><span class="tag">Python</span><span class="tag">AI</span></div>
+    </a>
+    <a class="card reveal" href="https://github.com/mirrorioi/Healthcare_chatbot" target="_blank" rel="noopener">
+      <h3>Healthcare Chatbot <span class="arrow">↗</span></h3>
+      <p>Early experiment with conversational AI in a domain where wrong answers actually matter.</p>
+      <div class="tags"><span class="tag">chatbot</span><span class="tag">NLP</span></div>
+    </a>
+    <a class="card reveal" href="https://github.com/mirrorioi?tab=repositories" target="_blank" rel="noopener">
+      <h3>more on GitHub <span class="arrow">↗</span></h3>
+      <p>Swift playgrounds, pygame projects, and the 2023 personal-website relics — preserved for historical accuracy.</p>
+      <div class="tags"><span class="tag">Swift</span><span class="tag">JavaScript</span><span class="tag">archive</span></div>
+    </a>
+  </div>
+</section>
+
+<section id="stack">
+  <h2 class="reveal">currently</h2>
+  <div class="terminal reveal">
+    <div class="bar">
+      <div class="dot" style="background:#ff5f57"></div>
+      <div class="dot" style="background:#febc2e"></div>
+      <div class="dot" style="background:#28c840"></div>
+    </div>
+    <div class="body" id="terminalBody">
+      <div><span class="prompt">~$</span> <span class="cmd">whoami</span></div>
+      <div>zihan — CS @ Waterloo</div>
+      <div><span class="prompt">~$</span> <span class="cmd">cat languages.txt</span></div>
+      <div>C++ · Python · Swift · a little JavaScript</div>
+      <div><span class="prompt">~$</span> <span class="cmd">ls ~/obsessions</span></div>
+      <div>local-inference/&nbsp; terminal-UIs/&nbsp; game-engines/</div>
+      <div><span class="prompt">~$</span> <span class="cmd" id="typeTarget"></span><span id="cursor">▊</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="reveal">
+  <h2>contact</h2>
+  <p class="sub" style="margin-bottom:24px">The fastest way to reach me is where I already live.</p>
+  <div class="contact-links">
+    <a class="btn ghost" href="https://github.com/mirrorioi" target="_blank" rel="noopener">GitHub</a>
+    <a class="btn ghost" href="mailto:hello@zihan.dev">Email</a>
+  </div>
+</section>
+
+</div>
+
+<footer>
+  <div class="wrap">© 2026 Zihan Zhang — built by hand, no frameworks harmed.</div>
+</footer>
+
+<script>
+  // theme toggle, persisted
+  const root = document.documentElement;
+  const saved = localStorage.getItem('theme');
+  if (saved) root.dataset.theme = saved;
+  document.getElementById('themeToggle').onclick = () => {
+    root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+    localStorage.setItem('theme', root.dataset.theme);
+  };
+
+  // scroll reveal
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // typewriter in terminal
+  const lines = ['run the show', 'ship it', 'git push --force-with-lease (just kidding... mostly)'];
+  const target = document.getElementById('typeTarget');
+  let li = 0, ci = 0, deleting = false;
+  (function tick() {
+    const line = lines[li];
+    target.textContent = line.slice(0, ci);
+    if (!deleting) {
+      if (ci < line.length) { ci++; setTimeout(tick, 55); }
+      else { deleting = true; setTimeout(tick, 2200); }
+    } else {
+      if (ci > 0) { ci--; setTimeout(tick, 25); }
+      else { deleting = false; li = (li + 1) % lines.length; setTimeout(tick, 400); }
+    }
+  })();
+</script>
+</body>
+</html>
