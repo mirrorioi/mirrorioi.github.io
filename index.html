@@ -3,9 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Zihan Zhang</title>
-<meta name="description" content="Zihan Zhang — CS student at the University of Waterloo. Building things that run close to the metal and think close to the human.">
+<title>Zihan Zhang — CS student at Waterloo building local-first software</title>
+<meta name="description" content="Zihan Zhang, CS student at the University of Waterloo. I build C++ games and local LLM agents that run on your machine.">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0a0a0b" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>⌘</text></svg>">
+<script>
+  // Apply a saved light theme before first paint so the page never flashes dark.
+  try { if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}
+</script>
 <style>
   :root {
     --bg: #0a0a0b;
@@ -55,6 +62,14 @@
     color: var(--muted); cursor: pointer; padding: 4px 10px; font-size: 14px;
   }
   #themeToggle:hover { color: var(--text); border-color: var(--muted); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .skip-link {
+    position: absolute; left: -9999px; top: 0; z-index: 100;
+    padding: 8px 16px; background: var(--accent); color: #06210f;
+    font-weight: 600; text-decoration: none; border-radius: 0 0 8px 0;
+  }
+  .skip-link:focus-visible { left: 0; top: 0; }
 
   /* hero */
   header { padding: 110px 0 80px; }
@@ -104,7 +119,7 @@
   .card h3 .arrow { color: var(--muted); font-size: 14px; transition: transform .2s; }
   .card:hover h3 .arrow { transform: translate(3px, -3px); color: var(--accent); }
   .card p { color: var(--muted); font-size: 14px; margin-bottom: 14px; }
-  .tags { display: flex; gap: 8px; flex-wrap: wrap; }
+  .tags { display: flex; gap: 8px; flex-wrap: wrap; list-style: none; }
   .tag {
     font-family: var(--mono); font-size: 12px; color: var(--muted);
     border: 1px solid var(--border); padding: 2px 10px; border-radius: 999px;
@@ -127,30 +142,32 @@
   .contact-links { display: flex; gap: 12px; flex-wrap: wrap; }
   footer { padding: 40px 0; color: var(--muted); font-size: 13px; font-family: var(--mono); border-top: 1px solid var(--border); }
 
-  /* reveal animation */
-  .reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
-  .reveal.visible { opacity: 1; transform: none; }
+  /* reveal animation — only hidden once JS confirms the observer will run */
+  .js .reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
+  .js .reveal.visible { opacity: 1; transform: none; }
   @media (prefers-reduced-motion: reduce) {
-    .reveal { opacity: 1; transform: none; transition: none; }
+    .js .reveal { opacity: 1; transform: none; transition: none; }
+    .badge::before { animation: none; }
     html { scroll-behavior: auto; }
   }
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 
-<nav>
+<nav aria-label="Primary">
   <div class="wrap">
     <a class="logo" href="#">zihan<span>.zhang</span></a>
     <div class="links">
       <a href="#projects">projects</a>
       <a href="#about">about</a>
       <a href="#contact">contact</a>
-      <button id="themeToggle" aria-label="Toggle theme">◐</button>
+      <button id="themeToggle" type="button" aria-label="Switch to light theme" aria-pressed="false">◐</button>
     </div>
   </div>
 </nav>
 
-<div class="wrap">
+<main id="main" class="wrap">
 
 <header>
   <div class="badge">open to interesting problems</div>
@@ -162,65 +179,65 @@
   </div>
 </header>
 
-<section id="about" class="about reveal">
-  <h2>about</h2>
+<section id="about" class="about reveal" aria-labelledby="about-heading">
+  <h2 id="about-heading">about</h2>
   <p>It started with a small piece of code: a class exercise where the teacher asked for <strong>double-pointer binary search</strong>, and I couldn't leave it alone until I'd rewritten it with a single pointer. Patchy, ugly, working. That was the moment I knew — <strong>this is what I'll do for the rest of my life.</strong></p>
   <p>Now I spend my time on <strong>C++ games</strong>, <strong>local LLM agents</strong>, and whatever else is close at hand. I like things that are fast, small, and honest about what they do.</p>
 </section>
 
-<section id="projects">
-  <h2 class="reveal">projects</h2>
+<section id="projects" aria-labelledby="projects-heading">
+  <h2 id="projects-heading" class="reveal">projects</h2>
   <div class="grid">
     <a class="card featured reveal" href="https://github.com/mirrorioi/terminal_chess_game" target="_blank" rel="noopener">
-      <h3>terminal_chess_game <span class="arrow">↗</span></h3>
+      <h3>terminal_chess_game <span class="arrow" aria-hidden="true">↗</span></h3>
       <p>A full chess game running in the terminal, driven by a local Qwen model — task_zero for on-device LLM play. No cloud, no API bill, just tokens.</p>
-      <div class="tags"><span class="tag">Python</span><span class="tag">local LLM</span><span class="tag">Qwen</span></div>
+      <ul class="tags" aria-label="Technologies"><li class="tag">Python</li><li class="tag">local LLM</li><li class="tag">Qwen</li></ul>
     </a>
     <a class="card reveal" href="https://github.com/mirrorioi/Watan" target="_blank" rel="noopener">
-      <h3>Watan <span class="arrow">↗</span></h3>
+      <h3>Watan <span class="arrow" aria-hidden="true">↗</span></h3>
       <p>A Catan-like strategy game in C++ — resource loops, trading, and a board that doesn't forgive bad dice rolls.</p>
-      <div class="tags"><span class="tag">C++</span><span class="tag">game dev</span></div>
+      <ul class="tags" aria-label="Technologies"><li class="tag">C++</li><li class="tag">game dev</li></ul>
     </a>
     <a class="card reveal" href="https://github.com/mirrorioi/AI-Article-Processor" target="_blank" rel="noopener">
-      <h3>AI-Article-Processor <span class="arrow">↗</span></h3>
+      <h3>AI-Article-Processor <span class="arrow" aria-hidden="true">↗</span></h3>
       <p>Pipeline that digests articles with AI — fetch, chunk, summarize, file. Boring on purpose; boring pipelines ship.</p>
-      <div class="tags"><span class="tag">Python</span><span class="tag">AI</span></div>
+      <ul class="tags" aria-label="Technologies"><li class="tag">Python</li><li class="tag">AI</li></ul>
     </a>
     <a class="card reveal" href="https://github.com/mirrorioi/Healthcare_chatbot" target="_blank" rel="noopener">
-      <h3>Healthcare Chatbot <span class="arrow">↗</span></h3>
+      <h3>Healthcare Chatbot <span class="arrow" aria-hidden="true">↗</span></h3>
       <p>Early experiment with conversational AI in a domain where wrong answers actually matter.</p>
-      <div class="tags"><span class="tag">chatbot</span><span class="tag">NLP</span></div>
+      <ul class="tags" aria-label="Technologies"><li class="tag">chatbot</li><li class="tag">NLP</li></ul>
     </a>
     <a class="card reveal" href="https://github.com/mirrorioi?tab=repositories" target="_blank" rel="noopener">
-      <h3>more on GitHub <span class="arrow">↗</span></h3>
+      <h3>more on GitHub <span class="arrow" aria-hidden="true">↗</span></h3>
       <p>Swift playgrounds, pygame projects, and the 2023 personal-website relics — preserved for historical accuracy.</p>
-      <div class="tags"><span class="tag">Swift</span><span class="tag">JavaScript</span><span class="tag">archive</span></div>
+      <ul class="tags" aria-label="Topics"><li class="tag">Swift</li><li class="tag">JavaScript</li><li class="tag">archive</li></ul>
     </a>
   </div>
 </section>
 
-<section id="stack">
-  <h2 class="reveal">currently</h2>
-  <div class="terminal reveal">
-    <div class="bar">
+<section id="stack" aria-labelledby="stack-heading">
+  <h2 id="stack-heading" class="reveal">currently</h2>
+  <div class="terminal reveal" role="region" aria-label="Terminal snapshot">
+    <div class="bar" aria-hidden="true">
       <div class="dot" style="background:#ff5f57"></div>
       <div class="dot" style="background:#febc2e"></div>
       <div class="dot" style="background:#28c840"></div>
     </div>
     <div class="body" id="terminalBody">
-      <div><span class="prompt">~$</span> <span class="cmd">whoami</span></div>
+      <div><span class="prompt" aria-hidden="true">~$</span> <span class="cmd">whoami</span></div>
       <div>zihan — CS @ Waterloo</div>
-      <div><span class="prompt">~$</span> <span class="cmd">cat languages.txt</span></div>
+      <div><span class="prompt" aria-hidden="true">~$</span> <span class="cmd">cat languages.txt</span></div>
       <div>C++ · Python · Swift · a little JavaScript</div>
-      <div><span class="prompt">~$</span> <span class="cmd">ls ~/obsessions</span></div>
+      <div><span class="prompt" aria-hidden="true">~$</span> <span class="cmd">ls ~/obsessions</span></div>
       <div>local-inference/&nbsp; terminal-UIs/&nbsp; game-engines/</div>
-      <div><span class="prompt">~$</span> <span class="cmd" id="typeTarget"></span><span id="cursor">▊</span></div>
+      <div aria-hidden="true"><span class="prompt">~$</span> <span class="cmd" id="typeTarget"></span><span id="cursor">▊</span></div>
     </div>
   </div>
 </section>
 
-<section id="contact" class="reveal">
-  <h2>contact</h2>
+<section id="contact" class="reveal" aria-labelledby="contact-heading">
+  <h2 id="contact-heading">contact</h2>
   <p class="sub" style="margin-bottom:24px">The fastest way to reach me is where I already live.</p>
   <div class="contact-links">
     <a class="btn ghost" href="https://github.com/mirrorioi" target="_blank" rel="noopener">GitHub</a>
@@ -228,43 +245,58 @@
   </div>
 </section>
 
-</div>
+</main>
 
 <footer>
   <div class="wrap">© 2026 Zihan Zhang — built by hand, no frameworks harmed.</div>
 </footer>
 
 <script>
-  // theme toggle, persisted
+  // theme toggle, persisted, with button state kept in sync
   const root = document.documentElement;
-  const saved = localStorage.getItem('theme');
-  if (saved) root.dataset.theme = saved;
-  document.getElementById('themeToggle').onclick = () => {
+  const themeBtn = document.getElementById('themeToggle');
+  function syncThemeBtn() {
+    const isLight = root.dataset.theme === 'light';
+    themeBtn.setAttribute('aria-pressed', String(isLight));
+    themeBtn.setAttribute('aria-label', isLight ? 'Switch to dark theme' : 'Switch to light theme');
+  }
+  syncThemeBtn();
+  themeBtn.onclick = () => {
     root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
-    localStorage.setItem('theme', root.dataset.theme);
+    try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
+    syncThemeBtn();
   };
 
-  // scroll reveal
-  const io = new IntersectionObserver(entries => {
-    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
-  }, { threshold: 0.15 });
-  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  // scroll reveal — only hide elements once we know the observer will reveal them
+  if ('IntersectionObserver' in window) {
+    document.documentElement.classList.add('js');
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  }
 
-  // typewriter in terminal
+  // typewriter in terminal, static fallback for reduced motion
   const lines = ['run the show', 'ship it', 'git push --force-with-lease (just kidding... mostly)'];
   const target = document.getElementById('typeTarget');
-  let li = 0, ci = 0, deleting = false;
-  (function tick() {
-    const line = lines[li];
-    target.textContent = line.slice(0, ci);
-    if (!deleting) {
-      if (ci < line.length) { ci++; setTimeout(tick, 55); }
-      else { deleting = true; setTimeout(tick, 2200); }
-    } else {
-      if (ci > 0) { ci--; setTimeout(tick, 25); }
-      else { deleting = false; li = (li + 1) % lines.length; setTimeout(tick, 400); }
-    }
-  })();
+  const cursor = document.getElementById('cursor');
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    target.textContent = lines[0];
+    cursor.hidden = true;
+  } else {
+    let li = 0, ci = 0, deleting = false;
+    (function tick() {
+      const line = lines[li];
+      target.textContent = line.slice(0, ci);
+      if (!deleting) {
+        if (ci < line.length) { ci++; setTimeout(tick, 55); }
+        else { deleting = true; setTimeout(tick, 2200); }
+      } else {
+        if (ci > 0) { ci--; setTimeout(tick, 25); }
+        else { deleting = false; li = (li + 1) % lines.length; setTimeout(tick, 400); }
+      }
+    })();
+  }
 </script>
 </body>
 </html>
